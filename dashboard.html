@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ECOM Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="text-gray-100">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden flex items-center justify-between p-4 glass sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center">
+                <i class="fas fa-bolt text-white"></i>
+            </div>
+            <span class="font-bold text-xl tracking-tight">ECOM</span>
+        </div>
+        <button id="openSidebar" class="p-2 text-gray-300 hover:text-white transition-colors">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <div class="flex h-screen overflow-hidden">
+
+        <!-- Sidebar Overlay -->
+        <div id="sidebarOverlay"
+            class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden md:hidden transition-opacity"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar"
+            class="fixed md:relative inset-y-0 left-0 w-72 glass-panel border-r border-white/5 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out z-50 flex flex-col">
+            <div class="p-6 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                        <i class="fas fa-bolt text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-xl tracking-wide">ECOM</h1>
+                        <p class="text-xs text-indigo-300 font-medium tracking-wider">ADMIN PANEL</p>
+                    </div>
+                </div>
+                <button id="closeSidebar" class="md:hidden p-2 text-gray-400 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+                <a href="dashboard.html"
+                    class="nav-item active flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all group">
+                    <i class="fas fa-home w-5 text-center group-hover:text-indigo-400 transition-colors"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="products.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-box w-5 text-center group-hover:text-indigo-400 transition-colors"></i>
+                    <span class="font-medium">Products</span>
+                </a>
+                <a href="orders.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-shopping-cart w-5 text-center group-hover:text-indigo-400 transition-colors"></i>
+                    <span class="font-medium">Orders</span>
+                </a>
+                <a href="users.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-users w-5 text-center group-hover:text-indigo-400 transition-colors"></i>
+                    <span class="font-medium">Users</span>
+                </a>
+                <a href="categories.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-tags w-5 text-center group-hover:text-indigo-400 transition-colors"></i>
+                    <span class="font-medium">Categories</span>
+                </a>
+                <a href="chat.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-comments w-5 text-center group-hover:text-indigo-400 transition-colors"></i>
+                    <span class="font-medium">Chat</span>
+                    <span class="ml-auto bg-indigo-500/20 text-indigo-300 text-xs py-0.5 px-2 rounded-full">3</span>
+                </a>
+                <a href="banners.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-images w-5 text-center group-hover:text-indigo-400 transition-colors"></i>
+                    <span class="font-medium">Banners</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/5">
+                <div class="glass p-4 rounded-xl flex items-center gap-3 mb-4">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff" alt="Admin"
+                        class="w-10 h-10 rounded-full border-2 border-indigo-500/30">
+                    <div>
+                        <h4 class="text-sm font-semibold">Admin User</h4>
+                        <p class="text-xs text-gray-400">Super Admin</p>
+                    </div>
+                </div>
+                <a href="index.html"
+                    class="flex items-center gap-2 justify-center w-full px-4 py-2.5 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition-all duration-300">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="font-medium">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto scroll-smooth">
+            <div class="p-6 md:p-8 max-w-7xl mx-auto space-y-8">
+
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-in">
+                    <div>
+                        <h2 class="text-2xl font-bold">Dashboard Overview</h2>
+                        <p class="text-gray-400 mt-1">Welcome back, here's what's happening today.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="relative">
+                            <input type="text" placeholder="Search..."
+                                class="pl-10 pr-4 py-2.5 rounded-xl w-64 focus:w-72 transition-all">
+                            <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                        </div>
+                        <button
+                            class="w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-indigo-500 hover:text-white transition-all relative">
+                            <i class="fas fa-bell"></i>
+                            <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 animate-fade-in"
+                    style="animation-delay: 0.1s;">
+                    <!-- Card 1 -->
+                    <div class="glass p-6 rounded-2xl hover-scale cursor-pointer relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <i class="fas fa-shopping-bag text-6xl text-indigo-500"></i>
+                        </div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center text-indigo-400">
+                                <i class="fas fa-shopping-bag text-xl"></i>
+                            </div>
+                            <span
+                                class="flex items-center gap-1 text-emerald-400 text-sm font-medium bg-emerald-400/10 px-2 py-1 rounded-lg">
+                                <i class="fas fa-arrow-up text-xs"></i> 12.5%
+                            </span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-1">$45,231</h3>
+                        <p class="text-gray-400 text-sm">Total Revenue</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="glass p-6 rounded-2xl hover-scale cursor-pointer relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <i class="fas fa-box text-6xl text-purple-500"></i>
+                        </div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-400">
+                                <i class="fas fa-box text-xl"></i>
+                            </div>
+                            <span
+                                class="flex items-center gap-1 text-emerald-400 text-sm font-medium bg-emerald-400/10 px-2 py-1 rounded-lg">
+                                <i class="fas fa-arrow-up text-xs"></i> 8.2%
+                            </span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-1">1,205</h3>
+                        <p class="text-gray-400 text-sm">Total Orders</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="glass p-6 rounded-2xl hover-scale cursor-pointer relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <i class="fas fa-users text-6xl text-pink-500"></i>
+                        </div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center text-pink-400">
+                                <i class="fas fa-users text-xl"></i>
+                            </div>
+                            <span
+                                class="flex items-center gap-1 text-rose-400 text-sm font-medium bg-rose-400/10 px-2 py-1 rounded-lg">
+                                <i class="fas fa-arrow-down text-xs"></i> 2.1%
+                            </span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-1">12,543</h3>
+                        <p class="text-gray-400 text-sm">Active Users</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="glass p-6 rounded-2xl hover-scale cursor-pointer relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <i class="fas fa-eye text-6xl text-cyan-500"></i>
+                        </div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                                <i class="fas fa-eye text-xl"></i>
+                            </div>
+                            <span
+                                class="flex items-center gap-1 text-emerald-400 text-sm font-medium bg-emerald-400/10 px-2 py-1 rounded-lg">
+                                <i class="fas fa-arrow-up text-xs"></i> 23.5%
+                            </span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-1">54.2k</h3>
+                        <p class="text-gray-400 text-sm">Page Views</p>
+                    </div>
+                </div>
+
+                <!-- Recent Orders Table -->
+                <div class="glass rounded-2xl p-6 animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold">Recent Orders</h3>
+                        <a href="orders.html" class="text-sm text-indigo-400 hover:text-indigo-300 font-medium">View
+                            All</a>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="text-left text-gray-400 text-sm border-b border-white/5">
+                                    <th class="pb-3 pl-2">Order ID</th>
+                                    <th class="pb-3">Customer</th>
+                                    <th class="pb-3">Product</th>
+                                    <th class="pb-3">Amount</th>
+                                    <th class="pb-3">Status</th>
+                                    <th class="pb-3 pr-2 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm">
+                                <tr class="border-b border-white/5 table-row-hover transition-colors">
+                                    <td class="py-4 pl-2 font-medium">#ORD-001</td>
+                                    <td class="py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center text-xs font-bold text-indigo-400">
+                                                AS</div>
+                                            <span>Alex Smith</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 text-gray-400">Nike Air Max 90</td>
+                                    <td class="py-4 font-medium">$129.00</td>
+                                    <td class="py-4">
+                                        <span
+                                            class="bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full text-xs font-medium border border-emerald-500/20">Completed</span>
+                                    </td>
+                                    <td class="py-4 pr-2 text-right">
+                                        <button class="p-2 text-gray-400 hover:text-white transition-colors"><i
+                                                class="fas fa-ellipsis-v"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-white/5 table-row-hover transition-colors">
+                                    <td class="py-4 pl-2 font-medium">#ORD-002</td>
+                                    <td class="py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center text-xs font-bold text-purple-400">
+                                                JD</div>
+                                            <span>John Doe</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 text-gray-400">Gaming Mouse Pro</td>
+                                    <td class="py-4 font-medium">$59.99</td>
+                                    <td class="py-4">
+                                        <span
+                                            class="bg-yellow-500/10 text-yellow-400 px-3 py-1 rounded-full text-xs font-medium border border-yellow-500/20">Pending</span>
+                                    </td>
+                                    <td class="py-4 pr-2 text-right">
+                                        <button class="p-2 text-gray-400 hover:text-white transition-colors"><i
+                                                class="fas fa-ellipsis-v"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-white/5 table-row-hover transition-colors">
+                                    <td class="py-4 pl-2 font-medium">#ORD-003</td>
+                                    <td class="py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-8 h-8 rounded-full bg-pink-500/20 flex items-center justify-center text-xs font-bold text-pink-400">
+                                                EJ</div>
+                                            <span>Emma Jones</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 text-gray-400">Mechanical Keyboard</td>
+                                    <td class="py-4 font-medium">$149.00</td>
+                                    <td class="py-4">
+                                        <span
+                                            class="bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full text-xs font-medium border border-blue-500/20">Processing</span>
+                                    </td>
+                                    <td class="py-4 pr-2 text-right">
+                                        <button class="p-2 text-gray-400 hover:text-white transition-colors"><i
+                                                class="fas fa-ellipsis-v"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

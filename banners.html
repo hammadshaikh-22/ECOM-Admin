@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banners - ECOM Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="text-gray-100">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <aside id="sidebar"
+            class="fixed md:relative inset-y-0 left-0 w-72 glass-panel border-r border-white/5 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out z-50 flex flex-col">
+            <div class="p-6 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                        <i class="fas fa-bolt text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-xl tracking-wide">ECOM</h1>
+                        <p class="text-xs text-indigo-300 font-medium tracking-wider">ADMIN PANEL</p>
+                    </div>
+                </div>
+                <button id="closeSidebar" class="md:hidden p-2 text-gray-400 hover:text-white"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+                <a href="dashboard.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-home w-5 text-center group-hover:text-indigo-400 transition-colors"></i><span
+                        class="font-medium">Dashboard</span>
+                </a>
+                <a href="products.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-box w-5 text-center group-hover:text-indigo-400 transition-colors"></i><span
+                        class="font-medium">Products</span>
+                </a>
+                <a href="orders.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i
+                        class="fas fa-shopping-cart w-5 text-center group-hover:text-indigo-400 transition-colors"></i><span
+                        class="font-medium">Orders</span>
+                </a>
+                <a href="users.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-users w-5 text-center group-hover:text-indigo-400 transition-colors"></i><span
+                        class="font-medium">Users</span>
+                </a>
+                <a href="categories.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-tags w-5 text-center group-hover:text-indigo-400 transition-colors"></i><span
+                        class="font-medium">Categories</span>
+                </a>
+                <a href="chat.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-comments w-5 text-center group-hover:text-indigo-400 transition-colors"></i><span
+                        class="font-medium">Chat</span>
+                </a>
+                <a href="banners.html"
+                    class="nav-item active flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all group">
+                    <i class="fas fa-images w-5 text-center group-hover:text-indigo-400 transition-colors"></i><span
+                        class="font-medium">Banners</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 overflow-x-hidden overflow-y-auto scroll-smooth">
+            <div class="md:hidden flex items-center justify-between p-4 glass sticky top-0 z-40">
+                <div class="flex items-center gap-3"><span class="font-bold text-xl">Banners</span></div>
+                <button id="openSidebar" class="p-2 text-gray-300"><i class="fas fa-bars text-xl"></i></button>
+            </div>
+
+            <div class="p-6 md:p-8 max-w-7xl mx-auto space-y-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-in">
+                    <div>
+                        <h2 class="text-2xl font-bold">Banner Management</h2>
+                        <p class="text-gray-400 mt-1">Manage homepage sliders and promotional banners.</p>
+                    </div>
+                    <button
+                        class="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 rounded-xl shadow-lg shadow-indigo-600/20 transition-all hover:scale-105">
+                        <i class="fas fa-cloud-upload-alt"></i> Upload Banner
+                    </button>
+                </div>
+
+                <div class="space-y-6 animate-fade-in" style="animation-delay: 0.1s;">
+                    <!-- Banner Item -->
+                    <div class="glass p-4 rounded-2xl flex flex-col md:flex-row items-center gap-6">
+                        <div class="w-full md:w-64 h-32 rounded-xl overflow-hidden relative group">
+                            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&h=300&fit=crop"
+                                alt="Banner" class="w-full h-full object-cover">
+                            <div
+                                class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <i class="fas fa-eye text-white text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold">Black Friday Sale</h3>
+                            <p class="text-gray-400 text-sm mb-2">Main Homepage Slider • Active</p>
+                            <div class="flex items-center gap-4 text-sm text-gray-500">
+                                <span><i class="far fa-calendar"></i> Oct 25 - Nov 30</span>
+                                <span><i class="far fa-hand-pointer"></i> 1,234 Clicks</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-gray-300 transition-colors"
+                                title="Edit"><i class="fas fa-edit"></i></button>
+                            <button
+                                class="p-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded-lg transition-colors"
+                                title="Delete" onclick="deleteRow(this)"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Banner Item -->
+                    <div class="glass p-4 rounded-2xl flex flex-col md:flex-row items-center gap-6">
+                        <div class="w-full md:w-64 h-32 rounded-xl overflow-hidden relative group">
+                            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=300&fit=crop"
+                                alt="Banner" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold">New Summer Collection</h3>
+                            <p class="text-gray-400 text-sm mb-2">Category Page Top • Inactive</p>
+                            <div class="flex items-center gap-4 text-sm text-gray-500">
+                                <span><i class="far fa-calendar"></i> Jun 01 - Aug 31</span>
+                                <span><i class="far fa-hand-pointer"></i> 856 Clicks</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-gray-300 transition-colors"
+                                title="Edit"><i class="fas fa-edit"></i></button>
+                            <button
+                                class="p-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded-lg transition-colors"
+                                title="Delete" onclick="deleteRow(this)"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,156 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #6366f1;
+    /* Indigo 500 */
+    --secondary-color: #818cf8;
+    /* Dark Glass Vars */
+    --glass-bg: rgba(17, 24, 39, 0.7);
+    /* Gray 900 */
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    /* Dark background gradient */
+    background: #0f172a;
+    /* Slate 900 */
+    background-image:
+        radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+        radial-gradient(at 50% 0%, hsla(225, 39%, 10%, 1) 0, transparent 50%),
+        radial-gradient(at 100% 0%, hsla(339, 49%, 10%, 1) 0, transparent 50%);
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #f3f4f6;
+    /* Gray 100 */
+}
+
+/* Glassmorphism Utilities - DARK MODE */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.glass-panel {
+    background: rgba(15, 23, 42, 0.8);
+    /* Gray 900 */
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Scrollbar - Dark */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111827;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4b5563;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #6366f1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.hover-scale {
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-scale:hover {
+    transform: scale(1.02);
+}
+
+/* Sidebar Active State - Dark */
+.nav-item.active {
+    background: rgba(99, 102, 241, 0.1);
+    border-left: 3px solid #6366f1;
+    color: #e0e7ff;
+    /* Indigo 100 */
+}
+
+.nav-item:not(.active):hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: #fff;
+}
+
+/* Table Styling - Dark */
+.table-row-hover:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Inputs - Dark Override */
+input,
+select,
+textarea {
+    background-color: rgba(17, 24, 39, 0.5) !important;
+    border-color: rgba(75, 85, 99, 0.5) !important;
+    color: white !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9ca3af !important;
+    /* Gray 400 */
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* Modal Transitions */
+.modal {
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.modal:not(.hidden) {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Utility to force text color if Tailwind conflicts */
+.text-dark-primary {
+    color: #f3f4f6;
+}
+
+.text-dark-secondary {
+    color: #9ca3af;
+}

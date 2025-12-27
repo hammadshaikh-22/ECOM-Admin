@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users - ECOM Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="text-gray-100">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <aside id="sidebar"
+            class="fixed md:relative inset-y-0 left-0 w-72 glass-panel border-r border-white/5 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out z-50 flex flex-col">
+            <div class="p-6 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                        <i class="fas fa-bolt text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-xl tracking-wide">ECOM</h1>
+                        <p class="text-xs text-indigo-300 font-medium tracking-wider">ADMIN PANEL</p>
+                    </div>
+                </div>
+                <button id="closeSidebar" class="md:hidden p-2 text-gray-400 hover:text-white"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+                <a href="dashboard.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-home w-5 text-center group-hover:text-indigo-400 transition-colors"></i><span
+                        class="font-medium">Dashboard</span>
+                </a>
+                <a href="products.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-box w-5 text-center group-hover:text-indigo-400 transition-colors"></i><span
+                        class="font-medium">Products</span>
+                </a>
+                <a href="orders.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i
+                        class="fas fa-shopping-cart w-5 text-center group-hover:text-indigo-400 transition-colors"></i><span
+                        class="font-medium">Orders</span>
+                </a>
+                <a href="users.html"
+                    class="nav-item active flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all group">
+                    <i class="fas fa-users w-5 text-center group-hover:text-indigo-400 transition-colors"></i><span
+                        class="font-medium">Users</span>
+                </a>
+                <a href="categories.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-tags w-5 text-center group-hover:text-indigo-400 transition-colors"></i><span
+                        class="font-medium">Categories</span>
+                </a>
+                <a href="chat.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-comments w-5 text-center group-hover:text-indigo-400 transition-colors"></i><span
+                        class="font-medium">Chat</span>
+                </a>
+                <a href="banners.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3.5 rounded-xl text-gray-400 hover:text-white transition-all group">
+                    <i class="fas fa-images w-5 text-center group-hover:text-indigo-400 transition-colors"></i><span
+                        class="font-medium">Banners</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 overflow-x-hidden overflow-y-auto scroll-smooth">
+            <div class="md:hidden flex items-center justify-between p-4 glass sticky top-0 z-40">
+                <div class="flex items-center gap-3"><span class="font-bold text-xl">Users</span></div>
+                <button id="openSidebar" class="p-2 text-gray-300"><i class="fas fa-bars text-xl"></i></button>
+            </div>
+
+            <div class="p-6 md:p-8 max-w-7xl mx-auto space-y-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-in">
+                    <div>
+                        <h2 class="text-2xl font-bold">User Management</h2>
+                        <p class="text-gray-400 mt-1">Manage user access and status.</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 animate-fade-in" style="animation-delay: 0.1s;">
+                    <!-- Users Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="text-left text-gray-400 text-sm border-b border-white/5">
+                                    <th class="pb-3 pl-2">User</th>
+                                    <th class="pb-3">Role</th>
+                                    <th class="pb-3">Join Date</th>
+                                    <th class="pb-3">Status</th>
+                                    <th class="pb-3 text-right pr-2">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm">
+                                <tr class="border-b border-white/5 table-row-hover transition-colors">
+                                    <td class="py-4 pl-2">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold">
+                                                JD</div>
+                                            <div>
+                                                <div class="font-medium">John Doe</div>
+                                                <div class="text-xs text-gray-400">john@example.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 text-gray-400">Customer</td>
+                                    <td class="py-4">Jan 12, 2023</td>
+                                    <td class="py-4"><span
+                                            class="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded text-xs">Active</span>
+                                    </td>
+                                    <td class="py-4 text-right pr-2">
+                                        <button
+                                            class="text-gray-400 hover:text-white px-2 py-1 rounded hover:bg-white/5 transition-colors">Edit</button>
+                                        <button
+                                            class="text-red-400 hover:text-red-300 px-2 py-1 rounded hover:bg-red-500/10 transition-colors ml-2"
+                                            onclick="deleteRow(this)">Block</button>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-white/5 table-row-hover transition-colors">
+                                    <td class="py-4 pl-2">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-10 h-10 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 font-bold">
+                                                AS</div>
+                                            <div>
+                                                <div class="font-medium">Alice Smith</div>
+                                                <div class="text-xs text-gray-400">alice@example.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 text-gray-400">Moderator</td>
+                                    <td class="py-4">Feb 28, 2023</td>
+                                    <td class="py-4"><span
+                                            class="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded text-xs">Active</span>
+                                    </td>
+                                    <td class="py-4 text-right pr-2">
+                                        <button
+                                            class="text-gray-400 hover:text-white px-2 py-1 rounded hover:bg-white/5 transition-colors">Edit</button>
+                                        <button
+                                            class="text-red-400 hover:text-red-300 px-2 py-1 rounded hover:bg-red-500/10 transition-colors ml-2"
+                                            onclick="deleteRow(this)">Block</button>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-white/5 table-row-hover transition-colors opacity-60">
+                                    <td class="py-4 pl-2">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 font-bold">
+                                                RB</div>
+                                            <div>
+                                                <div class="font-medium">Robot Bot</div>
+                                                <div class="text-xs text-gray-400">spam@example.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 text-gray-400">User</td>
+                                    <td class="py-4">Mar 15, 2023</td>
+                                    <td class="py-4"><span
+                                            class="bg-red-500/10 text-red-400 px-2 py-1 rounded text-xs">Blocked</span>
+                                    </td>
+                                    <td class="py-4 text-right pr-2">
+                                        <button
+                                            class="text-gray-400 hover:text-white px-2 py-1 rounded hover:bg-white/5 transition-colors">Edit</button>
+                                        <button
+                                            class="text-emerald-400 hover:text-emerald-300 px-2 py-1 rounded hover:bg-emerald-500/10 transition-colors ml-2">Unblock</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
